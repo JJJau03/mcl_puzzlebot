@@ -4,6 +4,38 @@
 
 This package implements **Monte Carlo Localization (MCL)**, a particle filter algorithm that estimates a robot's position in a known environment using laser scan data and odometry measurements. Instead of maintaining a single position estimate, MCL maintains a cloud of particles (hypotheses) that converge toward the robot's true location.
 
+---
+
+## Running MCL
+
+Launch the complete MCL simulation stack:
+
+```bash
+ros2 launch puzzlebot_localization mcl.launch.py
+```
+
+This starts:
+- **Gazebo** — warehouse or obstacles world with simulated Puzzlebot
+- **MCL node** — particle filter localization algorithm
+- **RViz2** — visualization (particles, estimated pose, laser scan)
+- **Teleop** — keyboard control (arrow keys to drive)
+
+### Launch Arguments
+
+Tune MCL parameters at runtime:
+
+```bash
+ros2 launch puzzlebot_localization mcl.launch.py \
+  n_particles:=1000 \
+  keep_fraction:=0.3 \
+  sigma_xy:=0.01 \
+  sigma_theta:=0.02
+```
+
+See [Key Parameters](#key-parameters) for full list and descriptions.
+
+---
+
 ## Algorithm
 
 ### Core Concept
